@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparateur d'assurance</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Comparateur d'assurance</p>
+        <h1>Trouvez l'offre qui vous correspond</h1>
+        <p class="subtitle">
+          Comparez rapidement des formules auto, habitation et santé avec des
+          tarifs estimés à partir de vos besoins.
+        </p>
+      </header>
+
+      <section class="grid">
+        <form id="quote-form" class="card form-card">
+          <h2>Votre profil</h2>
+          <div class="field">
+            <label for="insurance-type">Type d'assurance</label>
+            <select id="insurance-type" name="insurance-type" required>
+              <option value="auto">Auto</option>
+              <option value="habitation">Habitation</option>
+              <option value="sante">Santé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age">Âge</label>
+            <input
+              id="age"
+              name="age"
+              type="number"
+              min="18"
+              max="90"
+              value="32"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="coverage">Niveau de couverture</label>
+            <select id="coverage" name="coverage">
+              <option value="essentiel">Essentiel</option>
+              <option value="confort">Confort</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deductible">Franchise annuelle (€)</label>
+            <input
+              id="deductible"
+              name="deductible"
+              type="number"
+              min="0"
+              max="1500"
+              value="300"
+            />
+          </div>
+          <fieldset class="field">
+            <legend>Options souhaitées</legend>
+            <label class="checkbox">
+              <input type="checkbox" name="addons" value="assistance" />
+              Assistance 24/7
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="addons" value="family" />
+              Protection famille
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="addons" value="digital" />
+              Gestion digitale complète
+            </label>
+          </fieldset>
+          <button class="primary" type="submit">Comparer</button>
+          <p class="hint">
+            Estimations fournies à titre indicatif.
+          </p>
+        </form>
+
+        <section class="card results-card">
+          <div class="results-header">
+            <h2>Meilleures offres</h2>
+            <button id="reset-btn" class="ghost" type="button">Réinitialiser</button>
+          </div>
+          <div id="results" class="results"></div>
+          <div class="insights">
+            <h3>Conseils rapides</h3>
+            <ul>
+              <li>Augmentez la franchise pour réduire la prime mensuelle.</li>
+              <li>Choisissez la formule confort pour un meilleur équilibre.</li>
+              <li>Regroupez vos contrats pour profiter de remises.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
